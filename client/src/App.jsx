@@ -297,6 +297,9 @@ function App() {
   const [received, setReceived] = useState([]);
   const [sent, setSent] = useState([]);
   const [connections, setConnections] = useState([]);
+  const [accepted, setAccepted] = useState([]);
+  const [rejected, setRejected] = useState([]);
+  const [requestTab, setRequestTab] = useState('received');
   const [page, setPage] = useState('home');
   const [query, setQuery] = useState('');
   const [authMessage, setAuthMessage] = useState('');
@@ -334,13 +337,15 @@ function App() {
   }
 
   async function refreshSocial() {
-    const [feedResult, storyResult, userResult, requestResult, sentResult, connectionResult] = await Promise.all([
+    const [feedResult, storyResult, userResult, requestResult, sentResult, connectionResult, acceptedResult, rejectedResult] = await Promise.all([
       api('/posts/feed'),
       api('/stories'),
       api('/users'),
       api('/connection/requests/received'),
       api('/connection/requests/sent'),
       api('/connection/connections'),
+      api('/connection/accepted'),
+      api('/connection/rejected'),
     ]);
     setPosts(feedResult.posts || []);
     setStories(storyResult.stories || []);
@@ -348,6 +353,8 @@ function App() {
     setReceived(requestResult.requests || []);
     setSent(sentResult.requests || []);
     setConnections(connectionResult.users || []);
+    setAccepted(acceptedResult.users || []);
+    setRejected(rejectedResult.users || []);
   }
 
   async function startSession(profile) {
@@ -411,6 +418,9 @@ function App() {
     setReceived([]);
     setSent([]);
     setConnections([]);
+    setAccepted([]);
+    setRejected([]);
+    setRequestTab('received');
     setPage('home');
   }
 
@@ -433,6 +443,15 @@ function App() {
   async function cancelRequest(request) {
     try {
       const result = await api('/connection/requests/' + encodeURIComponent(request.id), { method: 'DELETE' });
+      await refreshSocial();
+      notify(result.message);
+    } catch (error) { notify(error.message); }
+  }
+
+  async function unfollow(personId) {
+    if (!window.confirm('Aloqani uzmoqchimisiz?')) return;
+    try {
+      const result = await api('/connection/connections/' + encodeURIComponent(personId), { method: 'DELETE' });
       await refreshSocial();
       notify(result.message);
     } catch (error) { notify(error.message); }
@@ -606,9 +625,17 @@ function App() {
           {posts.length ? <div className="post-list">{posts.map((post) => <PostCard key={post._id} post={post} currentUser={user} onLike={likePost} onComment={addComment} onDelete={deletePost} />)}</div> : <EmptyState title="Lentangiz endi boshlanmoqda" description="Birinchi postingizni ulashing yoki do‘stlaringizni topib, ularning yangiliklarini kuzating." action={<button className="text-action" onClick={() => setPostOpen(true)}>Birinchi postni ulashish</button>} />}
         </>}
 
-        {page === 'requests' && <section className="page-section"><PageTitle eyebrow="ALOQALAR" title="Kuzatish so‘rovlari" subtitle="Siz bilan bog‘lanmoqchi bo‘lgan insonlar." />
-          {received.length ? <div className="request-list">{received.map((request) => <UserLine key={request.id} person={request.user} subtitle="Sizni kuzatmoqchi" action={<span className="request-actions"><button className="primary-button compact" onClick={() => decideRequest(request, 'accepted')}>Qabul</button><button className="secondary-button compact" onClick={() => decideRequest(request, 'rejected')}>Rad etish</button></span>} />)}</div> : <EmptyState icon="heart" title="Yangi so‘rov yo‘q" description="Sizga kelgan kuzatish so‘rovlari shu yerda ko‘rinadi." />}
-          {!!sent.length && <><PageTitle eyebrow="YUBORILGAN" title="Javob kutilmoqda" subtitle="Siz yuborgan kuzatish so‘rovlari." /><div className="request-list">{sent.map((request) => <UserLine key={request.id} person={request.user} subtitle="So‘rov yuborildi" action={<button className="secondary-button compact" onClick={() => cancelRequest(request)}>Bekor qilish</button>} />)}</div></>}
+        {page === 'requests' && <section className="page-section"><PageTitle eyebrow="ALOQALAR" title="Kuzatish so‘rovlari" subtitle="Kelgan, yuborilgan, qabul qilingan va rad etilgan so‘rovlar." />
+          <div className="request-tabs">
+            <button className={requestTab === 'received' ? 'selected' : ''} onClick={() => setRequestTab('received')} type="button">Kelgan <b>{received.length}</b></button>
+            <button className={requestTab === 'sent' ? 'selected' : ''} onClick={() => setRequestTab('sent')} type="button">Yuborilgan <b>{sent.length}</b></button>
+            <button className={requestTab === 'accepted' ? 'selected' : ''} onClick={() => setRequestTab('accepted')} type="button">Qabul qilingan <b>{accepted.length}</b></button>
+            <button className={requestTab === 'rejected' ? 'selected' : ''} onClick={() => setRequestTab('rejected')} type="button">Rad etilgan <b>{rejected.length}</b></button>
+          </div>
+          {requestTab === 'received' && (received.length ? <div className="request-list">{received.map((request) => <UserLine key={request.id} person={request.user} subtitle="Sizni kuzatmoqchi" action={<span className="request-actions"><button className="primary-button compact" onClick={() => decideRequest(request, 'accepted')}>Qabul</button><button className="secondary-button compact" onClick={() => decideRequest(request, 'rejected')}>Rad etish</button></span>} />)}</div> : <EmptyState icon="heart" title="Yangi so‘rov yo‘q" description="Sizga kelgan kuzatish so‘rovlari shu yerda ko‘rinadi." />)}
+          {requestTab === 'sent' && (sent.length ? <div className="request-list">{sent.map((request) => <UserLine key={request.id} person={request.user} subtitle="So‘rov yuborildi" action={<button className="secondary-button compact" onClick={() => cancelRequest(request)}>Bekor qilish</button>} />)}</div> : <EmptyState icon="send" title="Yuborilgan so‘rov yo‘q" description="Siz yuborgan kuzatish so‘rovlari shu yerda ko‘rinadi." />)}
+          {requestTab === 'accepted' && (accepted.length ? <div className="request-list">{accepted.map((request) => <UserLine key={request.id} person={request.user} subtitle="Siz qabul qilgansiz" action={<span className="request-actions"><span className="connected-label">Ulangan</span><button className="secondary-button compact" onClick={() => unfollow(request.user._id)}>Uzish</button></span>} />)}</div> : <EmptyState icon="check" title="Qabul qilingan so‘rov yo‘q" description="Qabul qilgan kuzatish so‘rovlaringiz shu yerda ko‘rinadi." />)}
+          {requestTab === 'rejected' && (rejected.length ? <div className="request-list">{rejected.map((request) => <UserLine key={request.id} person={request.user} subtitle="Siz rad etgansiz" action={<button className="primary-button compact" onClick={() => follow(request.user)}>Qayta kuzatish</button>} />)}</div> : <EmptyState icon="close" title="Rad etilgan so‘rov yo‘q" description="Rad etgan kuzatish so‘rovlaringiz shu yerda ko‘rinadi." />)}
         </section>}
 
         {page === 'explore' && <section className="page-section"><PageTitle eyebrow="SAMWORGNI KASHF ETING" title="Siz uchun" subtitle="A’zolar ulashgan yangi suratlar." />

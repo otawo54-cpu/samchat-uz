@@ -1,5 +1,7 @@
 const host = window.location.hostname || 'localhost';
-export const API_BASE = (import.meta.env.VITE_API_URL || 'http://' + host + ':7777').replace(/\/$/, '');
+// Dev rejimda backend 7777-portda, productionda frontend bilan bir xil domenda.
+const defaultBase = import.meta.env.DEV ? 'http://' + host + ':7777' : window.location.origin;
+export const API_BASE = (import.meta.env.VITE_API_URL || defaultBase).replace(/\/$/, '');
 
 export async function api(path, options = {}) {
   const headers = new Headers(options.headers || {});

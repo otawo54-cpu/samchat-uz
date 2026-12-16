@@ -4,10 +4,13 @@ const { User } = require('../models/userModel');
 const validator = require('validator');
 
 const authRouter = express.Router();
+const isProduction = process.env.NODE_ENV === 'production';
+// Productionda frontend (Cloudflare Pages) va backend (Render) turli domenlarda.
+// Shuning uchun cookie SameSite=None va Secure bo‘lishi kerak.
 const COOKIE_OPTIONS = {
   httpOnly: true,
-  sameSite: 'lax',
-  secure: process.env.NODE_ENV === 'production',
+  sameSite: isProduction ? 'none' : 'lax',
+  secure: isProduction,
   maxAge: 24 * 60 * 60 * 1000,
 };
 

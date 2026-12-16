@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "Rasm, story va ulanishlar uchun ijtimoiy tarmoq",
   "main": "src/server.js",
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "dev:server": "node --env-file-if-exists=.env src/server.js",

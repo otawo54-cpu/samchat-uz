@@ -141,6 +141,57 @@ connectionRouter.get('/connections', async (req, res) => {
   }
 });
 
+// Bonus API: meni kuzatayotganlar (qabul qilingan, men qabul qilganlar).
+connectionRouter.get('/followers', async (req, res) => {
+  try {
+    const users = await getRequestList(
+      { toUserId: req.user._id, status: 'accepted' },
+      'fromUserId',
+    );
+    res.json({ users });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+});
+
+// Bonus API: men kuzatayotganlar (so‘rovim qabul qilinganlar).
+connectionRouter.get('/following', async (req, res) => {
+  try {
+    const users = await getRequestList(
+      { fromUserId: req.user._id, status: 'accepted' },
+      'toUserId',
+    );
+    res.json({ users });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+});
+
+// Bonus API: mavjud aloqani uzish (unfollow).
+connectionRouter.delete('/connections/:userId', async (req, res) => {
+  try {
+    const userId = req.params.userId;
+    if (!mongoose.isValidObjectId(userId)) {
+      return res.status(400).json({ message: 'Foydalanuvchi ID noto‘g‘ri.' });
+    }
+    const record = await ConnectionModel.findOne({
+      status: 'accepted',
+      $or: [
+        { fromUserId: req.user._id, toUserId: userId },
+        { fromUserId: userId, toUserId: req.user._id },
+      ],
+    });
+    if (!record) {
+      return res.status(404).json({ message: 'Bunday aloqa topilmadi.' });
+    }
+    record.status = 'cancelled';
+    await record.save();
+    res.json({ message: 'Aloqa uzildi.' });
+  } catch (error) {
+    res.status(400).json({ message: error.message });
+  }
+});
+
 connectionRouter.post('/request/:status/:toUserId', async (req, res) => {
   try {
     const fromUserId = req.user._id;

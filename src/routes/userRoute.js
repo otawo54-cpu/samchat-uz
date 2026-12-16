@@ -21,6 +21,52 @@ userRouter.get('/', async (req, res) => {
   }
 });
 
+// Bonus API: ism yoki familiya bo‘yicha qidirish.
+userRouter.get('/search', async (req, res) => {
+  try {
+    const q = String(req.query.q || '').trim();
+    const filter = { _id: { $ne: req.user._id } };
+    if (q) {
+      const safe = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      const regex = new RegExp(safe, 'i');
+      filter.$or = [{ firstName: regex }, { lastName: regex }];
+    }
+    const users = await User.find(filter)
+      .select(PUBLIC_USER_FIELDS)
+      .sort({ firstName: 1, lastName: 1 })
+      .lean();
+    res.json({ users });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+});
+
+// Bonus API: hali aloqada bo‘lmagan tavsiya etiladigan a’zolar.
+userRouter.get('/suggestions', async (req, res) => {
+  try {
+    const ConnectionModel = require('../models/connectionModel');
+    const userId = req.user._id;
+    const active = await ConnectionModel.find({
+      $or: [{ fromUserId: userId }, { toUserId: userId }],
+      status: { $in: ['followRequest', 'accepted'] },
+    })
+      .select('fromUserId toUserId')
+      .lean();
+    const excludeIds = [userId];
+    active.forEach((item) => {
+      excludeIds.push(item.fromUserId, item.toUserId);
+    });
+    const users = await User.find({ _id: { $nin: excludeIds } })
+      .select(PUBLIC_USER_FIELDS)
+      .sort({ createdAt: -1 })
+      .limit(20)
+      .lean();
+    res.json({ users });
+  } catch (error) {
+    res.status(500).json({ message: error.message });
+  }
+});
+
 userRouter.get('/:userId', async (req, res) => {
   try {
     if (!mongoose.isValidObjectId(req.params.userId)) {

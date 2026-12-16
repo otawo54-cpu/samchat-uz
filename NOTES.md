@@ -5,7 +5,7 @@ React + Vite frontend va Express + MongoDB backend bilan ishlaydigan foto-ijtimo
 ## Ishga tushirish
 
 1. `gurung-uz` papkasida `npm install` bajaring.
-2. `.env.example` faylidan nusxa olib, nusxasini `.env` deb nomlang. Atlas ulanish manzilini `.env` dagi `MONGODB_URI` qiymatiga qo‘ying. Ma’lumotlar bazasi nomi `samworg` bo‘lsin.
+2. `.env.example` faylidan nusxa olib, nusxasini `.env` deb nomlang. Atlas ulanish manzilini `.env` dagi `MONGODB_URI` qiymatiga qo‘ying. Sayt nomi o‘zgarsa ham ma’lumotlar bazasi nomi `gurung` bo‘lib qoladi.
 3. `JWT_SECRET` qiymatini o‘zingiz uchun uzun tasodifiy matnga almashtiring. `.env` Git’ga qo‘shilmaydi.
 4. Backend’ni bir terminalda `npm run dev:server` buyrug‘i bilan ishga tushiring. API `http://localhost:7777` da ishlaydi.
 5. Frontend’ni boshqa terminalda `npm run dev` buyrug‘i bilan ishga tushiring. Vite odatda `http://localhost:5173` manzilini beradi.
