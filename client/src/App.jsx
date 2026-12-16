@@ -580,6 +580,37 @@ function App() {
     setViewer({ stories: group.stories, index: 0 });
   }
 
+  async function copyInviteLink() {
+    const link = window.location.origin;
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(link);
+      } else {
+        const area = document.createElement('textarea');
+        area.value = link;
+        area.style.position = 'fixed';
+        area.style.opacity = '0';
+        document.body.appendChild(area);
+        area.select();
+        document.execCommand('copy');
+        document.body.removeChild(area);
+      }
+      notify('Taklif havolasi nusxalandi.');
+    } catch (_error) {
+      notify('Havolani nusxalab bo‘lmadi. Manzilni qo‘lda ko‘chiring: ' + link);
+    }
+  }
+
+  function shareTelegram() {
+    const link = window.location.origin;
+    const text = displayName(user) + ' sizni Samworg’ga taklif qiladi. Havola: ';
+    window.open(
+      'https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent(text),
+      '_blank',
+      'noopener',
+    );
+  }
+
   const matchingUsers = users.filter((person) => displayName(person).toLowerCase().includes(query.toLowerCase()));
   const suggestions = users.filter((person) => !pendingIds.has(String(person._id)) && !incomingIds.has(String(person._id)) && !connectedIds.has(String(person._id)));
 
@@ -617,7 +648,7 @@ function App() {
       </aside>
 
       <main className="main-column">
-        <header className="mobile-header"><BrandWordmark /><button className="bare-icon" onClick={() => setPage('requests')} aria-label="So‘rovlar"><Icon name="heart" />{received.length > 0 && <i className="notification-dot" />}</button></header>
+        <header className="mobile-header"><BrandWordmark /><span className="mobile-header-actions"><button className="bare-icon" onClick={copyInviteLink} aria-label="Do‘stni taklif qilish" title="Do‘stni taklif qilish"><Icon name="send" /></button><button className="bare-icon" onClick={() => navigate('requests')} aria-label="So‘rovlar"><Icon name="heart" />{received.length > 0 && <i className="notification-dot" />}</button></span></header>
 
         {page === 'home' && <>
           <StoryTray person={user} stories={stories} groups={storyGroups} onNew={() => { setPhoto(''); setStoryOpen(true); }} onOpen={openStory} />
@@ -666,6 +697,7 @@ function App() {
 
       <aside className="right-column">
         <div className="current-user-card"><Avatar person={user} size="small" /><div><strong>{displayName(user)}</strong><span>@{user.firstName?.toLowerCase() || 'samworg'}</span></div><button className="text-action" onClick={openProfile}>Profil</button></div>
+        <div className="invite-card"><strong>Do‘stlarni taklif qiling</strong><p>Havolani yuboring. Do‘stingiz ro‘yxatdan o‘tib sizni kuzatadi.</p><div className="invite-actions"><button className="primary-button compact" onClick={copyInviteLink}>Havolani nusxalash</button><button className="secondary-button compact" onClick={shareTelegram}>Telegram</button></div></div>
         <div className="suggestions-header"><strong>Sizga tavsiya qilamiz</strong><button onClick={() => { setPage('search'); setQuery(''); }}>Barchasi</button></div>
         <div className="suggestions-list">{suggestions.slice(0, 6).map((person) => <UserLine key={person._id} person={person} subtitle="Siz uchun tavsiya" action={<button className="text-action" onClick={() => follow(person)}>Kuzatish</button>} />)}</div>
         {!suggestions.length && <p className="suggestion-note">Yangi a’zolar qo‘shilganda tavsiyalar chiqadi.</p>}

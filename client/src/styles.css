@@ -175,6 +175,11 @@ img { display: block; max-width: 100%; }
 .current-user-card strong { overflow: hidden; color: #42414f; font-size: 10px; text-overflow: ellipsis; white-space: nowrap; }
 .current-user-card span { color: #a4a3ad; font-size: 9px; }
 .current-user-card .text-action { margin-left: auto; }
+.invite-card { display: grid; gap: 7px; margin-bottom: 24px; padding: 14px; border: 1px solid #e9e3fb; border-radius: 10px; background: #faf8ff; }
+.invite-card strong { color: #3d3660; font-size: 11px; }
+.invite-card p { margin: 0; color: #8d89a0; font-size: 9px; line-height: 1.5; }
+.invite-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 3px; }
+.mobile-header-actions { display: flex; align-items: center; gap: 2px; }
 .suggestions-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 13px; }
 .suggestions-header strong { color: #9594a0; font-size: 10px; }
 .suggestions-header button { padding: 0; border: 0; color: #484754; background: transparent; font-size: 9px; font-weight: 700; }
