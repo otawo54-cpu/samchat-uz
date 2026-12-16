@@ -44,3 +44,11 @@ Login qilingan foydalanuvchining cookie tokeni bilan ishlaydi.
 | `DELETE` | `/stories/:storyId` | O‘z storyingizni o‘chirish |
 
 Post va story rasmlari frontend’da 4 MB gacha siqilmagan fayl sifatida tanlanadi va MongoDB’da data URI ko‘rinishida saqlanadi. Katta trafik uchun alohida fayl saqlash xizmati qo‘shish ma’qul.
+
+## GitHub’ga avtomatik yuborish
+
+Har commitdan keyin o‘zgarishlar GitHub’dagi `samchat` remote’iga o‘zi push bo‘ladi. Buni `.githooks/post-commit` skripti bajaradi. Yangi klonda hook ishlashi uchun bir marta quyidagini bajaring:
+
+```
+git config core.hooksPath .githooks
+```
