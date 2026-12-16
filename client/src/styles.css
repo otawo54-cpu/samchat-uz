@@ -30,9 +30,17 @@ a { color: inherit; text-decoration: none; }
 img { display: block; max-width: 100%; }
 
 .wordmark { display: inline-flex; align-items: center; gap: 8px; color: #272638; font: 800 25px Manrope, sans-serif; letter-spacing: -1.45px; }
-.brand-glyph { display: inline-grid; flex: 0 0 auto; width: 38px; height: 38px; place-items: center; overflow: hidden; border: 1px solid rgba(255,255,255,.28); border-radius: 13px; background: #264743; box-shadow: 0 6px 16px rgba(38, 71, 67, .2), inset 0 1px 0 rgba(255,255,255,.12); }
-.brand-glyph svg { display: block; width: 100%; height: 100%; transition: transform .28s ease; }
-.wordmark:hover .brand-glyph svg { transform: rotate(-7deg) scale(1.04); }
+.brand-glyph { display: inline-grid; flex: 0 0 auto; width: 38px; height: 38px; place-items: center; overflow: hidden; border: 1px solid rgba(255,255,255,.28); border-radius: 13px; background: #04263f; box-shadow: 0 6px 16px rgba(38, 71, 67, .2), inset 0 1px 0 rgba(255,255,255,.12); animation: brand-glow 4.5s ease-in-out infinite; }
+.brand-logo { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .28s ease; animation: brand-float 4.5s ease-in-out infinite; }
+.wordmark:hover .brand-logo { transform: rotate(-7deg) scale(1.04); }
+@keyframes brand-glow {
+  0%, 100% { box-shadow: 0 6px 16px rgba(38, 71, 67, .2), 0 0 0 rgba(79, 214, 227, 0), inset 0 1px 0 rgba(255,255,255,.12); }
+  50% { box-shadow: 0 8px 22px rgba(38, 71, 67, .22), 0 0 15px rgba(79, 214, 227, .55), inset 0 1px 0 rgba(255,255,255,.12); }
+}
+@keyframes brand-float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-1px) scale(1.035); }
+}
 .wordmark-type { font-weight: 800; }
 .wordmark-dot { margin-left: -8px; color: #d19c50; }
 .bare-icon { position: relative; display: inline-grid; width: 38px; height: 38px; place-items: center; padding: 0; border: 0; border-radius: 50%; color: #303040; background: transparent; transition: background .16s, color .16s, transform .16s; }

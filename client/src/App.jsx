@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { api, readImage } from './api.js';
+import logo from '../../img/samchat-logo.png';
 
 const iconPaths = {
   home: <><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9M9 20v-6h6v6"/></>,
@@ -42,13 +43,7 @@ function Icon({ name, size = 23, filled = false }) {
 function BrandMark() {
   return (
     <span className="brand-glyph" aria-hidden="true">
-      <svg viewBox="0 0 40 40" fill="none">
-        <path d="M22.6 5.4h6a4.8 4.8 0 0 1 4.8 4.8v3.4a4.8 4.8 0 0 1-4.8 4.8h-2.4l-4.7 3.4v-4a4.8 4.8 0 0 1-3.7-4.7v-2.9a4.8 4.8 0 0 1 4.8-4.8Z" fill="#E7AD62" />
-        <path d="M9.2 12.4h7.4a5.8 5.8 0 0 1 5.8 5.8v4.3a5.8 5.8 0 0 1-5.8 5.8h-2.9l-5.4 4v-4a5.8 5.8 0 0 1-4.9-5.8v-4.3a5.8 5.8 0 0 1 5.8-5.8Z" fill="#F2E9D9" />
-        <circle cx="9.7" cy="21" r="1.35" fill="#264743" />
-        <circle cx="14.1" cy="21" r="1.35" fill="#264743" />
-        <circle cx="18.5" cy="21" r="1.35" fill="#264743" />
-      </svg>
+      <img className="brand-logo" src={logo} alt="" width="256" height="256" decoding="async" />
     </span>
   );
 }
