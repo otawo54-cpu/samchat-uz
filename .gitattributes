@@ -1,0 +1,2 @@
+# Hook skriptlari CRLF bilan ishlamaydi, shuning uchun LF majburiy.
+.githooks/* text eol=lf

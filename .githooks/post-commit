@@ -1,0 +1,14 @@
+#!/bin/sh
+# Har commitdan keyin joriy branchni GitHub'ga avtomatik yuboradi.
+
+branch=$(git symbolic-ref --short HEAD 2>/dev/null) || exit 0
+remote=$(git config --get "branch.$branch.remote") || exit 0
+merge=$(git config --get "branch.$branch.merge") || exit 0
+
+[ -n "$remote" ] || exit 0
+[ -n "$merge" ] || exit 0
+
+echo "[post-commit] $remote/$branch ga push qilinmoqda..."
+if ! git push "$remote" HEAD:"${merge#refs/heads/}"; then
+  echo "[post-commit] Push muvaffaqiyatsiz bo'ldi. Internet yoki token'ni tekshirib, keyinroq 'git push' qiling."
+fi
