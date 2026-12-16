@@ -1,5 +1,5 @@
 name = "samchat-uz"
-compatibility_date = "2026-12-16"
+compatibility_date = "2026-12-10"
 
 # Vite build natijasi (`dist/`) statik sayt sifatida Cloudflare Workers'ga joylanadi.
 [assets]
