@@ -15,8 +15,8 @@ const ConnectionRequestSchema = new Schema(
       type: String,
       required: true,
       enum: {
-        values: ['followRequest', 'accepted', 'rejected'],
-        message: '{VALUE} togri status emas!!',
+        values: ['followRequest', 'accepted', 'rejected', 'cancelled'],
+        message: '{VALUE} holati noto‘g‘ri.',
       },
     },
   },
@@ -25,13 +25,13 @@ const ConnectionRequestSchema = new Schema(
   },
 );
 
-// compount index
+// Bir juft foydalanuvchining so‘rovlarini tez qidirish uchun indeks.
 ConnectionRequestSchema.index({ fromUserId: 1, toUserId: 1 });
 
 ConnectionRequestSchema.pre('save', async function () {
   const currentRequest = this;
   if (currentRequest.fromUserId.equals(currentRequest.toUserId)) {
-    throw new Error('ozizga follow request yuborolmaysiz!');
+    throw new Error('O‘zingizga kuzatish so‘rovi yubora olmaysiz.');
   }
 });
 

@@ -3,6 +3,7 @@ const Schema = mongoose.Schema;
 const validator = require('validator');
 const jwt = require('jsonwebtoken');
 const bcrypt = require('bcrypt');
+const { JWT_SECRET } = require('../config');
 
 const userScheme = new Schema(
   {
@@ -10,15 +11,15 @@ const userScheme = new Schema(
       type: String,
       required: true,
       minLength: 3,
-      maxLenth: 20,
-      lowercase: true,
+      maxLength: 20,
+      trim: true,
     },
     lastName: {
       type: String,
       required: true,
       minLength: 3,
-      maxLenth: 20,
-      lowercase: true,
+      maxLength: 20,
+      trim: true,
     },
     email: {
       type: String,
@@ -35,6 +36,7 @@ const userScheme = new Schema(
     password: {
       type: String,
       required: true,
+      select: false,
       validate(value) {
         if (!validator.isStrongPassword(value)) {
           throw new Error('parol yetarlicha kuchli emas!');
@@ -50,7 +52,7 @@ const userScheme = new Schema(
     },
     about: {
       type: String,
-      default: 'information about the user',
+      default: 'Foydalanuvchi haqida ma’lumot.',
     },
     avatar: {
       type: String,
@@ -70,7 +72,7 @@ const userScheme = new Schema(
       validate(value) {
         if (!['male', 'female'].includes(value)) {
           throw new Error(
-            'jinsni tanlash majburiy, siz yoki erkak yoki ayol bolishingiz kerak!',
+            'Jinsni tanlash majburiy. Erkak yoki ayolni tanlang.',
           );
         }
       },
@@ -78,6 +80,13 @@ const userScheme = new Schema(
   },
   {
     timestamps: true,
+    toJSON: {
+      transform(_document, returnedObject) {
+        delete returnedObject.password;
+        delete returnedObject.__v;
+        return returnedObject;
+      },
+    },
   },
 );
 
@@ -89,7 +98,7 @@ userScheme.methods.checkPassword = async function (password) {
 
 userScheme.methods.getJsonWebToken = async function () {
   const user = this;
-  const token = jwt.sign({ id: user._id }, 'gurung-social-application@2026', {
+  const token = jwt.sign({ id: user._id }, JWT_SECRET, {
     expiresIn: '1d',
   });
   return token;

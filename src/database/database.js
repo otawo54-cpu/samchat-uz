@@ -1,14 +1,15 @@
 const mongoose = require('mongoose');
+
+if (process.env.NODE_ENV === 'production' && !process.env.MONGODB_URI) {
+  throw new Error('Production muhitida MONGODB_URI sozlanishi shart.');
+}
+
 const DATABASE_URI =
-  'mongodb+srv://shokhrukhdot_db_user:shokhrukhdot_db_user-sn2@cluster0.4whwhan.mongodb.net/gurung';
+  process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/samchat';
 
 async function connectDatabase() {
-  try {
-    await mongoose.connect(DATABASE_URI);
-    console.log('database connected successfully');
-  } catch (error) {
-    console.log('something went wront', error);
-  }
+  await mongoose.connect(DATABASE_URI);
+  console.log('database connected successfully');
 }
 
 module.exports = { connectDatabase };
