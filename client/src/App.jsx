@@ -1,6 +1,5 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useId, useMemo, useState } from 'react';
 import { api, readImage } from './api.js';
-import logo from '../../img/samworg-logo.png';
 
 const iconPaths = {
   home: <><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9M9 20v-6h6v6"/></>,
@@ -41,9 +40,27 @@ function Icon({ name, size = 23, filled = false }) {
 }
 
 function BrandMark() {
+  const uid = useId().replace(/:/g, '');
+  const cool = 'brand-cool-' + uid;
+  const warm = 'brand-warm-' + uid;
   return (
     <span className="brand-glyph" aria-hidden="true">
-      <img className="brand-logo" src={logo} alt="" width="256" height="256" decoding="async" />
+      <svg className="brand-logo" viewBox="0 0 40 40" fill="none">
+        <defs>
+          <linearGradient id={cool} x1="30" y1="3" x2="10" y2="30" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#a9f2f7" />
+            <stop offset="1" stopColor="#38b4c2" />
+          </linearGradient>
+          <linearGradient id={warm} x1="8" y1="12" x2="36" y2="34" gradientUnits="userSpaceOnUse">
+            <stop stopColor="#fae4bd" />
+            <stop offset="1" stopColor="#dea24f" />
+          </linearGradient>
+        </defs>
+        <g transform="translate(40 0) scale(-1 1)" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M22.6 5.4h6a4.8 4.8 0 0 1 4.8 4.8v3.4a4.8 4.8 0 0 1-4.8 4.8h-2.4l-4.7 3.4v-4a4.8 4.8 0 0 1-3.7-4.7v-2.9a4.8 4.8 0 0 1 4.8-4.8Z" stroke={'url(#' + cool + ')'} strokeWidth="2.3" />
+          <path d="M9.2 12.4h7.4a5.8 5.8 0 0 1 5.8 5.8v4.3a5.8 5.8 0 0 1-5.8 5.8h-2.9l-5.4 4v-4a5.8 5.8 0 0 1-4.9-5.8v-4.3a5.8 5.8 0 0 1 5.8-5.8Z" stroke={'url(#' + warm + ')'} strokeWidth="2.4" />
+        </g>
+      </svg>
     </span>
   );
 }
