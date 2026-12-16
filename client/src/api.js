@@ -1,6 +1,8 @@
 const host = window.location.hostname || 'localhost';
-// Dev rejimda backend 7777-portda, productionda frontend bilan bir xil domenda.
-const defaultBase = import.meta.env.DEV ? 'http://' + host + ':7777' : window.location.origin;
+// Backend Render'da, frontend Cloudflare Workers'da joylashgan.
+const PRODUCTION_API_BASE = 'https://samchat-uz-1.onrender.com';
+// Dev rejimda backend 7777-portda, productionda Render manzili ishlatiladi.
+const defaultBase = import.meta.env.DEV ? 'http://' + host + ':7777' : PRODUCTION_API_BASE;
 export const API_BASE = (import.meta.env.VITE_API_URL || defaultBase).replace(/\/$/, '');
 
 export async function api(path, options = {}) {
