@@ -29,7 +29,7 @@ Aks holda Render’dagi backend bazaga ulanmaydi.
    - `MONGODB_URI` — Atlas ulanish havolasi (`gurung-uz/.env` dagi `MONGODB_URI` qiymati).
    - `JWT_SECRET` — uzun tasodifiy maxfiy kalit (`.env` dagi qiymat yoki yangi).
    - `NODE_ENV` — `production`.
-   - `FRONTEND_ORIGIN` — Cloudflare Pages manzili (4-qadamdan keyin ma’lum bo‘ladi, masalan `https://samworg.pages.dev`). Bir nechta manzilni vergul bilan yozish mumkin.
+   - `FRONTEND_ORIGIN` — Cloudflare Pages manzili (4-qadamdan keyin ma’lum bo‘ladi, masalan `https://samchat-uz.workers.dev`). Bir nechta manzilni vergul bilan yozish mumkin.
 5. **Create Web Service**. Tugagach havola olasiz: `https://<nom>.onrender.com`.
 6. `FRONTEND_ORIGIN` ni 4-qadamdan keyin to‘ldirib, servisni qayta deploy qiling (**Manual Deploy → Deploy latest commit** yoki Save changes).
 

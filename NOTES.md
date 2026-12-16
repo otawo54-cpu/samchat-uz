@@ -1,6 +1,6 @@
-# Samworg
+# Samchat
 
-React + Vite frontend va Express + MongoDB backend bilan ishlaydigan foto-ijtimoiy tarmoq. Samworg a’zolari surat, post va 24 soatlik story ulashishi, bir-birini kuzatishi hamda follow so‘rovlarini qabul yoki rad etishi mumkin.
+React + Vite frontend va Express + MongoDB backend bilan ishlaydigan foto-ijtimoiy tarmoq. Samchat a’zolari surat, post va 24 soatlik story ulashishi, bir-birini kuzatishi hamda follow so‘rovlarini qabul yoki rad etishi mumkin.
 
 ## Ishga tushirish
 

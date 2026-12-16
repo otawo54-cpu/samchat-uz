@@ -67,9 +67,9 @@ function BrandMark() {
 
 function BrandWordmark({ className = '' }) {
   return (
-    <a className={'wordmark ' + className} href="#" aria-label="Samworg bosh sahifasi">
+    <a className={'wordmark ' + className} href="#" aria-label="Samchat bosh sahifasi">
       <BrandMark />
-      <span className="wordmark-type">samworg</span>
+      <span className="wordmark-type">samchat</span>
       <span className="wordmark-dot">.</span>
     </a>
   );
@@ -97,7 +97,7 @@ function Avatar({ person, size = 'medium', ring = false }) {
 }
 
 function displayName(person) {
-  return [person?.firstName, person?.lastName].filter(Boolean).join(' ') || 'Samworg a’zosi';
+  return [person?.firstName, person?.lastName].filter(Boolean).join(' ') || 'Samchat a’zosi';
 }
 
 function ago(date) {
@@ -141,7 +141,7 @@ function AuthScreen({ onLogin, onSignup, message, busy }) {
           <span className="floating-heart">♥</span>
           <span className="floating-spark">✦</span>
         </div>
-        <span className="auth-copyright">@ samworg — lahzalarni ulashing</span>
+        <span className="auth-copyright">@ samchat — lahzalarni ulashing</span>
       </section>
 
       <section className="auth-form-panel">
@@ -150,7 +150,7 @@ function AuthScreen({ onLogin, onSignup, message, busy }) {
           <div className="auth-heading">
             <span className="eyebrow">{mode === 'login' ? 'QAYTA KO‘RISHGANIMIZDAN XURSANDMIZ' : 'HAMJAMIYATGA QO‘SHILING'}</span>
             <h2>{mode === 'login' ? 'Hisobingizga kiring' : 'Yangi hisob yarating'}</h2>
-            <p>{mode === 'login' ? 'Do‘stlaringiz ulashgan yangiliklar sizni kutmoqda.' : 'Bir necha qadamda Samworg’ga qo‘shiling.'}</p>
+            <p>{mode === 'login' ? 'Do‘stlaringiz ulashgan yangiliklar sizni kutmoqda.' : 'Bir necha qadamda Samchat’ga qo‘shiling.'}</p>
           </div>
           <div className="auth-mode-switch">
             <button className={mode === 'login' ? 'selected' : ''} onClick={() => setMode('login')} type="button">Kirish</button>
@@ -270,7 +270,7 @@ function UserLine({ person, action, subtitle }) {
   return (
     <div className="user-line">
       <Avatar person={person} size="small" />
-      <div className="user-line-copy"><strong>{displayName(person)}</strong><span>{subtitle || 'Samworg a’zosi'}</span></div>
+      <div className="user-line-copy"><strong>{displayName(person)}</strong><span>{subtitle || 'Samchat a’zosi'}</span></div>
       {action}
     </div>
   );
@@ -603,7 +603,7 @@ function App() {
 
   function shareTelegram() {
     const link = window.location.origin;
-    const text = displayName(user) + ' sizni Samworg’ga taklif qiladi. Havola: ';
+    const text = displayName(user) + ' sizni Samchat’ga taklif qiladi. Havola: ';
     window.open(
       'https://t.me/share/url?url=' + encodeURIComponent(link) + '&text=' + encodeURIComponent(text),
       '_blank',
@@ -614,7 +614,7 @@ function App() {
   const matchingUsers = users.filter((person) => displayName(person).toLowerCase().includes(query.toLowerCase()));
   const suggestions = users.filter((person) => !pendingIds.has(String(person._id)) && !incomingIds.has(String(person._id)) && !connectedIds.has(String(person._id)));
 
-  if (loading) return <div className="app-loading"><BrandMark /><span>Samworg ochilmoqda...</span></div>;
+  if (loading) return <div className="app-loading"><BrandMark /><span>Samchat ochilmoqda...</span></div>;
   if (!user) return <AuthScreen onLogin={login} onSignup={signup} message={authMessage} busy={busy} />;
 
   const nav = [
@@ -644,7 +644,7 @@ function App() {
           </button>)}
         </nav>
         <button className="account-switch" onClick={logout}><Avatar person={user} size="small" /><span>{displayName(user)}<small>Chiqish</small></span><Icon name="logout" size={18} /></button>
-        <div className="sidebar-foot">Lahzalarni ulashing <span>© 2026 Samworg</span></div>
+        <div className="sidebar-foot">Lahzalarni ulashing <span>© 2026 Samchat</span></div>
       </aside>
 
       <main className="main-column">
@@ -669,11 +669,11 @@ function App() {
           {requestTab === 'rejected' && (rejected.length ? <div className="request-list">{rejected.map((request) => <UserLine key={request.id} person={request.user} subtitle="Siz rad etgansiz" action={<button className="primary-button compact" onClick={() => follow(request.user)}>Qayta kuzatish</button>} />)}</div> : <EmptyState icon="close" title="Rad etilgan so‘rov yo‘q" description="Rad etgan kuzatish so‘rovlaringiz shu yerda ko‘rinadi." />)}
         </section>}
 
-        {page === 'explore' && <section className="page-section"><PageTitle eyebrow="SAMWORGNI KASHF ETING" title="Siz uchun" subtitle="A’zolar ulashgan yangi suratlar." />
+        {page === 'explore' && <section className="page-section"><PageTitle eyebrow="SAMCHATNI KASHF ETING" title="Siz uchun" subtitle="A’zolar ulashgan yangi suratlar." />
           {explorePosts.length ? <div className="explore-grid">{explorePosts.map((post) => <button className="explore-tile" key={post._id} onClick={() => setViewer({ post })}><img src={post.imageUrl} alt={post.caption || 'Ulashilgan surat'} loading="lazy" /><span><Icon name="heart" size={17} /> {(post.likes || []).length} <Icon name="comment" size={17} /> {(post.comments || []).length}</span></button>)}</div> : <EmptyState icon="explore" title="Kashf etish lentasi bo‘sh" description="Boshqa a’zolar post ulashganda shu yerda ko‘rasiz." />}
         </section>}
 
-        {page === 'search' && <section className="page-section"><PageTitle eyebrow="YANGI INSONLAR" title="Qidiruv" subtitle="Ism bo‘yicha Samworg a’zolarini toping." />
+        {page === 'search' && <section className="page-section"><PageTitle eyebrow="YANGI INSONLAR" title="Qidiruv" subtitle="Ism bo‘yicha Samchat a’zolarini toping." />
           <div className="search-field"><Icon name="search" size={19} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Ism yoki familiyani yozing" autoFocus /></div>
           <div className="request-list">{matchingUsers.map((person) => {
             const incomingRequest = received.find((request) => String(request.user?._id) === String(person._id));
@@ -684,7 +684,7 @@ function App() {
                 : pendingIds.has(String(person._id))
                   ? <span className="connected-label">Kutilmoqda</span>
                   : <button className="text-action" onClick={() => follow(person)}>Kuzatish</button>;
-            return <UserLine key={person._id} person={person} subtitle={person.about || 'Samworg a’zosi'} action={action} />;
+            return <UserLine key={person._id} person={person} subtitle={person.about || 'Samchat a’zosi'} action={action} />;
           })}</div>
           {!matchingUsers.length && <EmptyState icon="search" title="A’zo topilmadi" description="Boshqa ism bilan qidirib ko‘ring." />}
         </section>}
@@ -696,12 +696,12 @@ function App() {
       </main>
 
       <aside className="right-column">
-        <div className="current-user-card"><Avatar person={user} size="small" /><div><strong>{displayName(user)}</strong><span>@{user.firstName?.toLowerCase() || 'samworg'}</span></div><button className="text-action" onClick={openProfile}>Profil</button></div>
+        <div className="current-user-card"><Avatar person={user} size="small" /><div><strong>{displayName(user)}</strong><span>@{user.firstName?.toLowerCase() || 'samchat'}</span></div><button className="text-action" onClick={openProfile}>Profil</button></div>
         <div className="invite-card"><strong>Do‘stlarni taklif qiling</strong><p>Havolani yuboring. Do‘stingiz ro‘yxatdan o‘tib sizni kuzatadi.</p><div className="invite-actions"><button className="primary-button compact" onClick={copyInviteLink}>Havolani nusxalash</button><button className="secondary-button compact" onClick={shareTelegram}>Telegram</button></div></div>
         <div className="suggestions-header"><strong>Sizga tavsiya qilamiz</strong><button onClick={() => { setPage('search'); setQuery(''); }}>Barchasi</button></div>
         <div className="suggestions-list">{suggestions.slice(0, 6).map((person) => <UserLine key={person._id} person={person} subtitle="Siz uchun tavsiya" action={<button className="text-action" onClick={() => follow(person)}>Kuzatish</button>} />)}</div>
         {!suggestions.length && <p className="suggestion-note">Yangi a’zolar qo‘shilganda tavsiyalar chiqadi.</p>}
-        <div className="right-foot">Haqida · Yordam · Maxfiylik<br />© 2026 SAMWORG</div>
+        <div className="right-foot">Haqida · Yordam · Maxfiylik<br />© 2026 SAMCHAT</div>
       </aside>
 
       <nav className="mobile-nav" aria-label="Mobil menyu">{nav.filter((item) => ['home', 'search', 'explore', 'create', 'profile'].includes(item.id)).map((item) => <button key={item.id} className={page === item.id ? 'active' : ''} onClick={() => navigate(item.id)} aria-label={item.label}><Icon name={item.icon} /></button>)}</nav>

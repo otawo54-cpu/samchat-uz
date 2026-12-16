@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: samworg
+    name: samchat
     runtime: node
     plan: free
     buildCommand: npm install --include=dev && npm run build

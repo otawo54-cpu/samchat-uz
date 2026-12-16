@@ -72,6 +72,6 @@ setup().catch((error) => {
 async function setup() {
   await connectDatabase();
   app.listen(PORT, () => {
-    console.log(`Samworg API http://localhost:${PORT} manzilida ishlayapti.`);
+    console.log(`Samchat API http://localhost:${PORT} manzilida ishlayapti.`);
   });
 }
