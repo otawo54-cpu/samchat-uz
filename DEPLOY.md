@@ -33,16 +33,18 @@ Aks holda Render’dagi backend bazaga ulanmaydi.
 5. **Create Web Service**. Tugagach havola olasiz: `https://<nom>.onrender.com`.
 6. `FRONTEND_ORIGIN` ni 4-qadamdan keyin to‘ldirib, servisni qayta deploy qiling (**Manual Deploy → Deploy latest commit** yoki Save changes).
 
-## 4-qadam. Frontendni Cloudflare Pages’da ishga tushirish
-1. Cloudflare dashboard → **Workers & Pages** → **Create** → **Pages** → ** Connect to Git**.
+## 4-qadam. Frontendni Cloudflare Workers’da ishga tushirish
+1. Cloudflare dashboard → **Workers & Pages** → **Create** → **Import a repository** (Workers Builds).
 2. Repo: `otawo54-cpu/samchat-uz`.
-3. Build sozlamalari:
-   - **Framework preset:** Vite (yoki None)
+3. Build sozlamalari (root `wrangler.toml` dan olinadi):
+   - **Root directory:** `/`
    - **Build command:** `npm run build`
-   - **Build output directory:** `dist`
-4. **Environment Variables**: `VITE_API_URL` = `https://<nom>.onrender.com` (3-qadamdagi Render havolasi).
-5. **Save and Deploy**. Cloudflare sizga `https://<nom>.pages.dev` havolasini beradi.
+   - **Deploy command:** `npx wrangler deploy`
+4. **Build variables** ga qo‘shing: `VITE_API_URL` = `https://<nom>.onrender.com` (3-qadamdagi Render havolasi).
+5. Deploy qiling. Cloudflare sizga `https://samchat-uz.<subdomen>.workers.dev` havolasini beradi.
 6. Shu havolani Render’dagi `FRONTEND_ORIGIN` ga yozing (3-qadam, 6-band).
+
+`wrangler.toml` frontend build natijasini (`dist/`) statik sayt sifatida joylaydi va sahifa yangilanganda 404 chiqmasligi uchun SPA rejimini yoqadi.
 
 ## Tekshirish
 - `https://<nom>.onrender.com/health` → `{"status":"ok"}` bo‘lishi kerak.
