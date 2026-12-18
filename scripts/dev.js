@@ -1,10 +1,11 @@
 const { spawn } = require('child_process');
+const { shouldStartBackend } = require('./runtimeMode.js');
 
-// Render'da `npm run dev` ham backendni ishga tushirsin.
+// Server muhitida (Render, PORT yoki production) backendni ishga tushir.
 // Lokal kompyuterda esa Vite dev server ishlaydi.
-const isRender = Boolean(process.env.RENDER);
+const useBackend = shouldStartBackend(process.env);
 
-const child = isRender
+const child = useBackend
   ? spawn(process.execPath, ['--env-file-if-exists=.env', 'src/server.js'], {
       stdio: 'inherit',
     })
