@@ -1,8 +1,15 @@
 const host = window.location.hostname || 'localhost';
+const isLocalHost = host === 'localhost' || host === '127.0.0.1';
 // Backend Render'da, frontend Cloudflare Workers'da joylashgan.
 const PRODUCTION_API_BASE = 'https://samchat-uz-1.onrender.com';
-// Dev rejimda backend 7777-portda, productionda Render manzili ishlatiladi.
-const defaultBase = import.meta.env.DEV ? 'http://' + host + ':7777' : PRODUCTION_API_BASE;
+// Dev rejimda backend 7777-portda ishlaydi.
+// Production build lokal kompyuterda ochilsa (masalan localhost:7777), o'z serveriga murojaat qiladi.
+// Production build boshqa domenda (Cloudflare Workers) ochilsa, Render manzili ishlatiladi.
+const defaultBase = import.meta.env.DEV
+  ? 'http://' + host + ':7777'
+  : isLocalHost
+    ? window.location.origin
+    : PRODUCTION_API_BASE;
 export const API_BASE = (import.meta.env.VITE_API_URL || defaultBase).replace(/\/$/, '');
 
 export async function api(path, options = {}) {
