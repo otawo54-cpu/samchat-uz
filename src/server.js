@@ -4,6 +4,7 @@ const cookieParser = require('cookie-parser');
 const fs = require('fs');
 const path = require('path');
 const { connectDatabase } = require('./database/database.js');
+const { createAllowedOrigins } = require('./middlewares/originPolicy.js');
 
 const authRouter = require('./routes/authRoute.js');
 const profileRouter = require('./routes/profileRoute.js');
@@ -19,19 +20,7 @@ app.set('trust proxy', 1);
 app.use(express.json({ limit: '9mb' }));
 app.use(cookieParser());
 
-const allowedOrigins = new Set(
-  [
-    'http://127.0.0.1:5173',
-    'http://localhost:5173',
-    'http://127.0.0.1:5500',
-    'http://localhost:5500',
-    // Bir nechta origin vergul bilan berilishi mumkin.
-    ...(process.env.FRONTEND_ORIGIN || '')
-      .split(',')
-      .map((item) => item.trim())
-      .filter(Boolean),
-  ].filter(Boolean),
-);
+const allowedOrigins = createAllowedOrigins(process.env.FRONTEND_ORIGIN || '');
 
 // Saytning o‘z domeni (productionda bir xil origin) ham ruxsat etiladi.
 app.use(
